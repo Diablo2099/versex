@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- Обновленный meta-тег для идеального отображения на мобильных -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Для Виктории...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <audio id="bg-music" src="assets/grivina.mp3" loop></audio>
+    <audio id="click-sound" src="assets/click.mp3"></audio>
+    <audio id="card-sound" src="assets/card.mp3"></audio>
+
+    <div class="ambient-background"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <section id="start-screen" class="screen active">
+        <div class="start-container">
+            <h1 class="title-glow">Погружение</h1>
+            <p class="subtitle">Надень наушники. Сделай громче.</p>
+            <button id="play-btn" class="aesthetic-btn">Коснуться</button>
+        </div>
+    </section>
+
+    <section id="intro-screen" class="screen">
+        <div class="cinematic-text">
+            <h1 id="intro-text-1" class="blur-text">В этом мире слишком много шума...</h1>
+            <h1 id="intro-text-2" class="blur-text">Но сейчас...</h1>
+            <h1 id="intro-text-3" class="blur-text">Существуешь только ты.</h1>
+        </div>
+    </section>
+
+    <section id="prologue-screen" class="screen">
+        <div class="content-box">
+            <h2 class="section-title">Вика...</h2>
+            <p class="sensual-text">
+                Некоторые вещи невозможно передать обычными сообщениями. Я создал это пространство только для нас двоих. Закрой глаза на секунду. Чувствуешь этот ритм?
+            </p>
+            <button class="aesthetic-btn next-btn" data-target="main-screen">Ближе</button>
+        </div>
+    </section>
+
+    <section id="main-screen" class="screen">
+        <div class="content-box">
+            <h2 class="section-title">Притяжение</h2>
+            <p class="sensual-text">
+                Твоя энергетика опьяняет. В тебе есть та самая искра, способная разжечь настоящее пламя. Я хочу, чтобы ты растворилась в этой атмосфере... темной, манящей, откровенной. Позволь себе почувствовать это. Никаких правил и границ. Только эмоции, которые пульсируют...
+            </p>
+            <button class="aesthetic-btn next-btn" data-target="epilogue-screen">Еще ближе</button>
+        </div>
+    </section>
+
+    <section id="epilogue-screen" class="screen">
+        <div class="content-box">
+            <h2 class="section-title">Желание</h2>
+            <p class="sensual-text">
+                Это только начало нашей истории. Игры, в которых мы оба. Ты невероятная, Вика. И ты сама прекрасно должна это знать.
+            </p>
+            <button class="aesthetic-btn next-btn" data-target="cards-screen">Сделать вдох</button>
+        </div>
+    </section>
+
+    <section id="cards-screen" class="screen">
+        <div class="cards-container" id="cards-container"></div>
+    </section>
+
+    <section id="outro-screen" class="screen">
+        <div class="cinematic-text">
+            <h1 id="outro-text" class="blur-text glow-red">Твой ход.</h1>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

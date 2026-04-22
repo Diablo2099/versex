@@ -1,0 +1,377 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Убираем синее выделение при тапе на телефоне */
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #030000;
+    color: #f0e6e6;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    /* Использование dvh решает проблему прыгающего экрана на мобильных */
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    position: relative;
+}
+
+.ambient-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a0005 0%, #030000 80%);
+    z-index: -2;
+    animation: breathe 8s infinite alternate ease-in-out;
+}
+
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes breathe {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 10;
+}
+
+    .screen.active {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+.start-container {
+    text-align: center;
+    width: 90%;
+}
+
+.title-glow {
+    font-size: 4rem;
+    color: #ffb3c6;
+    text-shadow: 0 0 20px rgba(200, 0, 50, 0.6), 0 0 40px rgba(200, 0, 50, 0.4);
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-weight: 200;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    color: #a09090;
+}
+
+.aesthetic-btn {
+    background: transparent;
+    color: #ffb3c6;
+    border: 1px solid rgba(200, 0, 50, 0.5);
+    padding: 15px 50px;
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 15px rgba(100, 0, 20, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+    .aesthetic-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 179, 198, 0.2), transparent);
+        transition: all 0.5s ease;
+    }
+
+    .aesthetic-btn:hover, .aesthetic-btn:active {
+        background: rgba(100, 0, 20, 0.4);
+        color: #fff;
+        box-shadow: 0 0 30px rgba(200, 0, 50, 0.8);
+        border-color: #ffb3c6;
+    }
+
+        .aesthetic-btn:hover::before, .aesthetic-btn:active::before {
+            left: 100%;
+        }
+
+.content-box {
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+    padding: 50px;
+    background: rgba(10, 0, 2, 0.6);
+    border: 1px solid rgba(150, 0, 30, 0.2);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Для iOS */
+    border-radius: 5px;
+}
+
+.section-title {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    color: #ffb3c6;
+    text-shadow: 0 0 15px rgba(200, 0, 50, 0.5);
+    font-style: italic;
+}
+
+.sensual-text {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    margin-bottom: 40px;
+    font-weight: 300;
+    color: #dcd0d0;
+}
+
+.cinematic-text {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.blur-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    text-align: center;
+    width: 90%;
+    opacity: 0;
+    filter: blur(15px);
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.glow-red {
+    color: #ffb3c6;
+    text-shadow: 0 0 30px rgba(255, 0, 50, 0.8), 0 0 60px rgba(200, 0, 50, 0.6);
+    font-size: 5rem;
+    font-style: italic;
+}
+
+/* 3D Карточки */
+.cards-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.sensual-card {
+    position: absolute;
+    width: 90%;
+    max-width: 650px;
+    padding: 60px 40px;
+    background: rgba(15, 0, 5, 0.4);
+    border: 1px solid rgba(255, 179, 198, 0.2);
+    box-shadow: 0 0 50px rgba(200, 0, 50, 0.1), inset 0 0 20px rgba(255, 179, 198, 0.05);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 8px;
+    text-align: center;
+    opacity: 0;
+    transform: rotateX(30deg) translateZ(-200px) translateY(50px);
+}
+
+.card-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: #e8d5d5;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.card-highlight {
+    color: #ffb3c6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    text-shadow: 0 0 15px rgba(200, 0, 50, 0.6);
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ
+   ========================================= */
+
+/* Вертикальная ориентация (Portrait) */
+@media (max-width: 768px) {
+    .title-glow {
+        font-size: 2.8rem;
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+    }
+
+    .content-box {
+        padding: 35px 20px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .sensual-text {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .aesthetic-btn {
+        padding: 12px 35px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+
+    .blur-text {
+        font-size: 2.2rem;
+    }
+
+    .glow-red {
+        font-size: 3.5rem;
+    }
+
+    .sensual-card {
+        padding: 40px 20px;
+    }
+
+    .card-text {
+        font-size: 1.15rem;
+        line-height: 1.6;
+    }
+
+    .card-highlight {
+        font-size: 1.4rem;
+    }
+}
+
+/* Очень маленькие экраны (iPhone SE) */
+@media (max-width: 380px) {
+    .title-glow {
+        font-size: 2.3rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .sensual-text {
+        font-size: 0.95rem;
+    }
+
+    .card-text {
+        font-size: 1rem;
+    }
+
+    .card-highlight {
+        font-size: 1.2rem;
+    }
+}
+
+/* Горизонтальная ориентация на телефонах (Landscape) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .title-glow {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 15px;
+    }
+
+    .content-box {
+        padding: 15px 20px;
+        max-width: 80%;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .sensual-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .aesthetic-btn {
+        padding: 10px 30px;
+        font-size: 0.8rem;
+    }
+
+    .blur-text {
+        font-size: 2rem;
+    }
+
+    .glow-red {
+        font-size: 3rem;
+    }
+
+    .sensual-card {
+        padding: 20px;
+        max-width: 80%;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .card-highlight {
+        font-size: 1.2rem;
+    }
+}
